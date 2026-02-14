@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to lawrie · open when loved · valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffd9e2 0%, #ffb6c1 100%);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: background 0.4s ease;
+        }
+
+        .valentine-wrapper {
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        /* --- SEALED ENVELOPE (initial) --- */
+        .sealed-letter {
+            background: #fce9ef;
+            border-radius: 40px 40px 40px 12px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 30px 45px -20px #a1526b, 0 10px 25px rgba(120, 40, 60, 0.25);
+            border: 4px solid white;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.4s;
+            backdrop-filter: blur(2px);
+            border-color: #fff0f3 #ffe2e9 #ffe2e9 #fff0f3;
+        }
+
+        .sealed-letter:hover {
+            transform: scale(1.01) translateY(-4px);
+            box-shadow: 0 40px 55px -15px #8f4460;
+        }
+
+        .sealed-letter h2 {
+            font-size: 3.2rem;
+            font-family: 'Trebuchet MS', 'Georgia', serif;
+            color: #9f3e5a;
+            text-shadow: 4px 4px 0 #fcc1d0;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .sealed-letter h2 span {
+            display: block;
+            font-size: 2rem;
+            color: #712e41;
+            font-style: italic;
+            margin-top: 0.3rem;
+            text-shadow: 2px 2px 0 #ffd2dc;
+        }
+
+        .heart-button {
+            background: none;
+            border: none;
+            font-size: 8rem;
+            line-height: 1;
+            cursor: pointer;
+            filter: drop-shadow(0 15px 15px #c45d7c);
+            transition: all 0.25s;
+            animation: heartbeat 1.8s infinite ease-in-out;
+            margin: 0.8rem 0 0.5rem;
+        }
+
+        .heart-button:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 20px 20px #b0305a);
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            10% { transform: scale(1.18); }
+            20% { transform: scale(1.08); }
+            30% { transform: scale(1.16); }
+            40% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .open-prompt {
+            font-size: 1.7rem;
+            color: #4e2d3a;
+            background: rgba(255, 240, 245, 0.7);
+            display: inline-block;
+            padding: 0.6rem 2rem;
+            border-radius: 60px;
+            font-style: italic;
+            border: 2px dashed #d97997;
+            margin-top: 1.2rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        /* --- OPENED LETTER (hidden initially) --- */
+        .opened-letter {
+            display: none;
+            background: rgba(255, 250, 245, 0.95);
+            backdrop-filter: blur(3px);
+            padding: 2.8rem 2.8rem;
+            border-radius: 48px 48px 48px 12px;
+            box-shadow: 0 40px 60px -20px #813a53, inset 0 1px 8px rgba(255, 255, 255, 0.9);
+            border: 3px solid rgba(255, 230, 240, 0.9);
+            animation: letterFadeIn 1.2s cubic-bezier(0.12, 0.71, 0.33, 1) forwards;
+            transform-origin: top center;
+        }
+
+        @keyframes letterFadeIn {
+            0% { opacity: 0; transform: rotateX(-6deg) translateY(30px); }
+            100% { opacity: 1; transform: rotateX(0) translateY(0); }
+        }
+
+        .opened-letter h1 {
+            font-size: 2.8rem;
+            letter-spacing: -0.5px;
+            font-weight: 400;
+            font-family: 'Trebuchet MS', 'Georgia', serif;
+            text-align: center;
+            color: #9f3e5a;
+            border-bottom: 2px dashed #e7b2c1;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            text-shadow: 3px 3px 0 rgba(253, 205, 216, 0.5);
+        }
+
+        .opened-letter h1 span {
+            font-size: 2rem;
+            display: block;
+            color: #712e41;
+            font-style: italic;
+            font-weight: 300;
+            margin-top: 8px;
+        }
+
+        /* paragraph styles — no line markers, just clean paragraphs */
+        .paragraph {
+            margin-bottom: 2.5rem;
+        }
+
+        .para-head {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            color: #712e41;
+            border-left: 6px solid #e7b2c1;
+            padding-left: 1rem;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .para-head span {
+            background: #e09fae;
+            color: #2c0f16;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            font-family: 'Courier New', monospace;
+            border: 2px solid white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .para-text {
+            font-size: 1.18rem;
+            line-height: 1.8;
+            color: #2f1f23;
+            margin-bottom: 1rem;
+            text-align: left;
+            word-spacing: 1.2px;
+            background: rgba(255, 245, 240, 0.4);
+            padding: 1rem 1.6rem;
+            border-radius: 30px 30px 30px 12px;
+            border: 1px solid #ffe2e9;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fbe9ef 0%, #fbe9ef 40%);
+            padding: 0 6px;
+            font-weight: 600;
+            color: #a13452;
+            border-radius: 6px;
+            font-style: italic;
+        }
+
+        .derrick {
+            background: #ffe1d9;
+            color: #a12f2f;
+            font-weight: 700;
+            padding: 0 5px;
+            text-decoration: wavy underline #c06b6b 1.5px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.4rem;
+            margin-top: 3rem;
+            border-top: 2px dotted #dcb3c0;
+            padding-top: 1.8rem;
+            font-style: italic;
+            color: #4e2d38;
+        }
+
+        .signature strong {
+            font-size: 2rem;
+            font-family: 'Brush Script MT', cursive;
+            font-weight: 400;
+            color: #b3405f;
+            letter-spacing: 1px;
+        }
+
+        .footnote {
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            background: #fad5df;
+            padding: 1.2rem 1.8rem;
+            border-radius: 60px 20px 60px 20px;
+            color: #381c25;
+            border: 2px solid white;
+            box-shadow: inset 0 0 0 2px #f2bbc9;
+        }
+
+        /* floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            bottom: -20px;
+            font-size: 1.8rem;
+            opacity: 0.5;
+            animation: floatUp 15s linear infinite;
+            color: #ffa5b9;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+            100% { transform: translateY(-100vh) rotate(20deg); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .sealed-letter h2 { font-size: 2.4rem; }
+            .heart-button { font-size: 6rem; }
+            .open-prompt { font-size: 1.2rem; }
+            .opened-letter { padding: 1.8rem; }
+            .opened-letter h1 { font-size: 2rem; }
+            .para-text { padding: 0.8rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- floating hearts for atmosphere -->
+    <div class="floating-hearts">
+        <span style="left: 5%; animation-duration: 12s;">❤️</span>
+        <span style="left: 15%; animation-duration: 18s; font-size: 2.2rem;">🧡</span>
+        <span style="left: 25%; animation-duration: 14s;">💖</span>
+        <span style="left: 35%; animation-duration: 22s;">💗</span>
+        <span style="left: 45%; animation-duration: 16s;">💘</span>
+        <span style="left: 55%; animation-duration: 20s;">💝</span>
+        <span style="left: 65%; animation-duration: 13s;">💕</span>
+        <span style="left: 75%; animation-duration: 19s;">💞</span>
+        <span style="left: 85%; animation-duration: 15s;">💓</span>
+        <span style="left: 95%; animation-duration: 21s;">❤️</span>
+    </div>
+
+    <div class="valentine-wrapper">
+        <!-- SEALED LETTER (visible first) -->
+        <div id="sealedLetter" class="sealed-letter" onclick="openLetter()">
+            <h2>
+                TO MY BEST FRIEND
+                <span>LAWRIE</span>
+            </h2>
+            <!-- big clickable heart -->
+            <div class="heart-button" onclick="openLetter(event)">
+                ❤️
+            </div>
+            <div class="open-prompt" onclick="openLetter(event)">
+                tap the heart to open ✨
+            </div>
+            <div style="margin-top: 2rem; font-size: 1rem; color: #a16775; letter-spacing: 1px;">
+                (it's a letter for you, my person)
+            </div>
+        </div>
+
+        <!-- OPENED LETTER – message unchanged, now in paragraph form (no line numbers) -->
+        <div id="openedLetter" class="opened-letter">
+            <h1>
+                ❤️  for lawrie  ❤️
+                <span>(valentine from your broke but rich-in-love bestie)</span>
+            </h1>
+
+            <!-- PARA 1 – kibali & beginning -->
+            <div class="paragraph">
+                <div class="para-head"><span>1</span> Kibali & the beginning</div>
+                <div class="para-text">Lawrie, my favourite human, my ride-or-die. We’ve been through fire and back. Remember Kibali House? That house that felt like a palace because you were in it? I can still hear your laugh echoing off those walls. We painted that place with our dreams and our fights. It’s where we became ‘us’. You held my hair back when I was sick, even though you gagged. No words, just presence. That’s what Kibali house gave us.. a space to be broken and whole, sometimes in the same hour. And the music sharing. God, the music shares. Just us, terrible music from your phone, jumping around like idiots. We didn’t need a club, we needed each other. Those nights, sweat and laughter, are burned into my soul. Kibali House wasn’t just an address, it was a heartbeat. I remember the afternoon we broke up. Sitting on that hotel about a hundred metres from Kibali house. Wanting to come in but couldn't. Wanting you to know where I was but I couldn't. It felt like ripping a page out of a book we’d written together. The silence after I left was unbearable. Kibali House felt like a tomb. But we’re stubborn, you and me. A few weeks of emptiness and we crawled back. Not with a big speech, just a message: “I miss you, idiot.” And that was it. The bond didn’t break, it just buckled for a moment. Coming back to you was like coming home. We learned that love — real, raw, best-friend love — survives ego. It survives silence. It survives everything. We chose each other again. And that choice meant more than any smooth-sailing friendship ever could. We’re battle-tested. Kibali will always be our foundation. The place where we built something unshakeable. Every laugh, every tear, every stupid argument — they laid bricks. And now I look at us and think: look what we built. Look what we still protect.</div>
+            </div>
+
+            <!-- PARA 2 – oasis & distance -->
+            <div class="paragraph">
+                <div class="para-head"><span>2</span>Oasis & the distance that meant nothing</div>
+                <div class="para-text">Then you were in Kibali and I was stuck in Oasis. Far. Not just physically — it felt like different worlds. You had your routine, I had mine. But we refused to let distance become a wall. We built bridges out of voice notes and grainy video calls. I remember walking home from the Oasis junction, talking to you on the phone, the wind swallowing half my words. You’d say “what?” a hundred times, and we’d laugh. It was annoying and perfect. Because your voice made that long, dusty road feel shorter.. I’d tell you about the chaos in Oasis, you’d tell me about the drama with your Viviano. We kept each other grounded. When I felt like I was floating away in that far area, you were my anchor. When you felt lonely, I hope I was your light. Distance taught me that friendship isn’t about proximity. It’s about priority. And you were always my priority. Even when I couldn’t be there physically, my mind was with you. Worrying about you. Cheering for you. Missing you like crazy. We counted down days until visits. And when we finally met, it was like no time had passed. We’d pick up right where we left off, as if the distance never existed. That’s the magic of us — time and space bend around our friendship. Oasis taught me patience. It taught me that loving someone from afar is still loving them fully. My heart doesn’t do half measures. And neither does yours. That’s why we survived the distance — we went all in, even from far away. Now when I look back, I’m almost grateful for Oasis. It proved that we’re not fair-weather friends. We’re all-weather, all-distance, all-life. No matter where we go next, I know: we will always find our way back to each other.</div>
+            </div>
+
+            <!-- PARA 3 – broke bestie, rich love -->
+            <div class="paragraph">
+                <div class="para-head"><span>3</span> From a broke bestie (but love doesn’t cost)</div>
+                <div class="para-text">Okay, let’s address the elephant. Your bestie is broke. Like, really broke. Can’t-afford-a-single-rose broke. And you know what? It sucks. I wish I could shower you with gifts, take you to a fancy hotel, spoil you the way you deserve. But my bank account said “lol no”. So instead, I give you this website. My gift is time, sweat, and a thousand thoughts. I stayed up late writing every line, remembering every moment, trying to wrap my love in HTML and CSS. It’s not diamond, it’s digital. But it’s 100% me. I hope you can feel the effort behind it. The way I agonised over words, wanting them to be perfect for you. The way I laughed and cried while writing. This site is basically my heart, deployed on the internet. No broke can stop that. We live in a world that says love = expensive things. But we’ve never been that world, have we? Our love was built on 2 a.m. conversations, shared secrets, and holding space for each other’s mess. That’s wealth. Real wealth. One day I’ll make it up to you. I’ll fly you to that place you always talk about. I’ll buy you that ridiculous handbag. But until then, accept this humble website as a promissory note. Every pixel is a promise: I’ll always show up for you. And honestly? I think part of you loves this more than some store-bought card. Because it’s us. It’s messy, sincere, and a little chaotic. Just like our friendship. Just like me. And you love me, broke parts and all. So here’s to being broke but rich in memory. To choosing handmade over Hallmark. To knowing that the best things in life aren’t things — they’re late-night talks, inside jokes, and a friend who knows your soul. That’s you. That’s me. Happy Valentine’s Day, Lawrie. It’s not much, but it’s yours. Every line, every memory, every bit of love I can code. From your broke bestie, with infinite riches of the heart.</div>
+            </div>
+
+            <!-- PARA 4 – boyfriend search + Derrick shade -->
+            <div class="paragraph">
+                <div class="para-head"><span>4</span> An urgent public service announcement</div>
+                <div class="para-text">Lawrie. My love. My sister from another mister. Find. A. Boyfriend. Please. I’m begging you. I cannot be the only person witnessing your greatness. You deserve someone who looks at you like you look at cheesecake. Who treasures you. Not just any boyfriend — a good one. A kind one. Someone who brings you soup when you’re sick and doesn’t flinch when you’re stubborn (which is always). Someone who matches your freak, your intellect, your depth. They exist. Go find them. But while you’re at it, <span class="derrick">avoid another Derrick</span>. I don’t even want to type his name, but for the sake of this intervention: Derrick was a walking landfill. He treated you like an option, and you, my queen, are a priority. Always. Derrick couldn’t handle your fire. He wanted you small. Quiet. Easy. But you were never meant to be easy — you’re meant to be loved loudly, openly, with no apologies. Anyone who makes you feel like a burden can kick rocks. You deserve someone who celebrates your rants, your passions, your crazy ideas. Not someone who rolls their eyes or tells you to calm down. The right man will light a match to your fire, not try to put it out. Remember that. So yes, go find a boyfriend. But only if he’s worthy. Only if he respects you at 3 p.m. and 3 a.m. Only if he’s consistent, honest, and a little obsessed with you (the healthy kind). Don’t settle. Ever. Again. And until then, I’ll be here. Hyping you up, reminding you of your worth, and roasting the Derricks of the world. You’ve got a whole squad in me. But I also want to see you loved the way you deserve — fully, fiercely, faithfully. So this Valentine’s, I’m manifesting for you: a love that mirrors the one you give. Deep, loyal, and real. And when it comes, I’ll be the first to say “it’s about damn time.” Until then, keep your standards sky-high.</div>
+            </div>
+
+            <!-- PARA 5 – dignity, standards, holding tight -->
+            <div class="paragraph">
+                <div class="para-head"><span>5</span> Your crown, your dignity, your rules</div>
+                <div class="para-text">Through every idiot who tried to dim you, you stayed lit. That’s not luck, that’s spine. I’ve watched you walk away from situations that would’ve broken most people. You didn’t just walk — you glided, head high, tears later in private. Your standards aren’t too high. The world is too low. Never let anyone make you feel like wanting respect is “extra.” You’re not asking for the moon, you’re asking for basic decency. And if someone can’t give it? Door is that way. I know you sometimes doubt yourself. Wonder if you’re too much. Lawrie, listen: you are exactly enough. The right people will rise to meet you. The wrong ones will complain that you’re “high maintenance.” Let them talk. Hold your dignity like a shield. Not because you’re cold, but because you know your worth. You’ve survived too much to let some fool treat you like an afterthought. You’re the main character. Never the side piece. Never the option. I love that about you. I love that you’d rather be alone than be with someone who makes you feel lonely. I love that you protect your peace even when it’s hard. That strength — it’s one of the things I admire most in you. Keep holding tight to your values. To the woman you are when no one’s watching. To the dreams you whisper at night. Don’t let anyone rush you, change you, or cheapen you. You’re a luxury edition, not a discount bin. And if you ever feel weak, call me. I’ll remind you of every time you rose from the ashes. Of every Derrick you left in the dust. Of every moment you chose yourself. You are a queen. Queens don’t beg for a seat at tables. They build their own tables. Or they sit at the head of someone else’s who built it just for them. That’s the energy. Never lose it. Your dignity is your superpower. And I’ll always be here, cheering for you, crown holder.</div>
+            </div>
+
+            <!-- PARA 6 – memories, love, care, us -->
+            <div class="paragraph">
+                <div class="para-head"><span>6</span> Memories we’re made of</div>
+                <div class="para-text">Let’s talk about us. The good, the bad, the ugly, the beautiful.  I’ve never been this vulnerable with anyone else. Even our fights turn into inside jokes. That’s rare. That’s us. We’ve shared  food, earphones, secrets, and sometimes the same shot glass (gross but iconic). We’ve been so happy we felt like millionaires. Through it all, we had each other. You’ve seen me at my worst — sobbing on your floor, questioning everything. And you never ran. You sat with me. You let me fall apart and helped me piece myself back. That’s love. That’s the love I’ll carry to my grave. I’ve seen you at your worst too. And I hope I made you feel as safe as you made me feel. I hope you know that there’s nothing you could do to make me leave. We’re family. And family doesn’t clock out. Every memory — from Kibali house to quiet Oasis phone calls — is a thread in the tapestry of us. And it’s beautiful. Messy, colourful, frayed in places, but beautiful. I wouldn’t trade a single thread. So hold tight to those memories like I do. Replay them when you’re lonely. Laugh at them when you’re old. They’re ours. No one can touch them. No time can erase them. We happened. And we’re still happening.</div>
+            </div>
+
+            <!-- PARA 7 – I love you. forever. -->
+            <div class="paragraph">
+                <div class="para-head"><span>7</span> I love you bestie. forever.</div>
+                <div class="para-text">Lawrie. I don’t know what the future holds. I don’t know where we’ll be in ten years. But I know, with absolute certainty, that you’ll be in my life. You’re not just a chapter, you’re the whole dang book. The blurb, the dedication, the final page. I love you as my best friend. As my sister. As the person who knows my soul’s password. I love you when you’re annoying, when you’re dramatic, when you’re glowing, when you’re crumbling. All versions. Always. Thank you for choosing me. For coming back after we broke up. For staying through Oasis. For every voice note, every rant, every “guess what?” at 3 a.m. You’ve made my life infinitely richer just by being in it. On this Valentine’s Day, I want the world for you. Love, joy, peace, and a boyfriend who treats you like the goddess you are. But most of all, I want you to know that you are deeply, unconditionally loved by me. No romantic love can replace what we have. It’s different. It’s sacred. It’s the kind of love that says “I’ll hold your hair back and also help you hide a body.” It’s forever. No breakup, no distance, no time can kill it. So hold tight to us, like I do. Keep being the fierce, dignified, loving woman you are. Keep your standards high and your circle small (but me in it, obviously). Keep laughing, keep dreaming, keep being Lawrie. I’m so proud of you. Of us. Of everything we’ve survived and everything we’ve become. You’re my greatest gift. And I just wanted you to have this — a little corner of the internet that says: Lawrie, you are so, so loved. Happy Valentine’s Day, my person. Here’s to many more years of Kibali-Oasis memories, of laughter, of holding each other up. I love you. Always have, always will. ❤️</div>
+            </div>
+
+            <div class="signature">
+                <strong>yours, always</strong> <br> your broke but rich bestie.
+            </div>
+
+            <div class="footnote">
+                💌 P.S. — Derrick who? Never heard of her. (just kidding, we both know his name, but we’re burying it.) keep glowing, keep growing. and text me when you read this. i’m probably crying somewhere.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter(event) {
+            if (event) event.stopPropagation();
+            const sealed = document.getElementById('sealedLetter');
+            const opened = document.getElementById('openedLetter');
+            sealed.style.display = 'none';
+            opened.style.display = 'block';
+            document.body.style.background = 'linear-gradient(145deg, #ffe4eb 0%, #ffc1d0 100%)';
+        }
+
+        document.getElementById('sealedLetter').addEventListener('click', function(e) {
+            if (e.target.tagName !== 'DIV' && e.target.tagName !== 'H2' && !e.target.classList.contains('open-prompt') && !e.target.classList.contains('heart-button')) {
+                openLetter(e);
+            }
+        });
+    </script>
+</body>
+</html>
